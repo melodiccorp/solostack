@@ -1,0 +1,208 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { TOOLS } from "@/data/tools";
+import { getToolOutboundUrl } from "@/config/affiliates";
+import { CheckIcon, ExternalLinkIcon, SparklesIcon } from "@/components/Icons";
+import { ToolCard } from "@/components/ToolCard";
+
+export async function generateStaticParams() {
+  return TOOLS.map((tool) => ({ slug: tool.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = TOOLS.find((t) => t.slug === slug);
+  if (!tool) return {};
+
+  return {
+    title: `${tool.name} Review & Pricing for Solopreneurs`,
+    description: `${tool.tagline} ${tool.pricingNote}. Compare pros, cons, and alternatives on SoloStack.`,
+  };
+}
+
+export default async function ToolDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const tool = TOOLS.find((t) => t.slug === slug);
+
+  if (!tool) {
+    notFound();
+  }
+
+  const outboundUrl = getToolOutboundUrl(tool.slug, tool.websiteUrl);
+  const relatedTools = TOOLS.filter(
+    (t) => t.categorySlug === tool.categorySlug && t.slug !== tool.slug
+  ).slice(0, 3);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+      {/* Breadcrumb */}
+      <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500">
+        <Link href="/" className="hover:text-slate-900">
+          Directory
+        </Link>
+        <span>/</span>
+        <Link href={`/category/${tool.categorySlug}`} className="hover:text-slate-900">
+          {tool.category}
+        </Link>
+        <span>/</span>
+        <span className="font-medium text-slate-900">{tool.name}</span>
+      </nav>
+
+      {/* Main Card */}
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+          <div className="flex items-start gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-2xl font-bold text-white">
+              {tool.name.charAt(0)}
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                  {tool.name}
+                </h1>
+                {tool.featured && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">
+                    <SparklesIcon className="h-3 w-3" />
+                    Featured
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 text-base text-slate-600">{tool.tagline}</p>
+            </div>
+          </div>
+
+          <a
+            href={outboundUrl}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+          >
+            <span>Visit {tool.name}</span>
+            <ExternalLinkIcon className="h-4 w-4" />
+          </a>
+        </div>
+
+        {/* Overview & Pricing Strip */}
+        <div className="mt-8 grid gap-4 rounded-2xl bg-slate-50 p-5 sm:grid-cols-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Pricing Model
+            </p>
+            <p className="mt-1 text-sm font-bold text-slate-900">{tool.pricingTier}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Starting Price
+            </p>
+            <p className="mt-1 text-sm font-bold text-slate-900">
+              {tool.startingPriceMonthly === 0 ? "Free ($0/mo)" : `$${tool.startingPriceMonthly}/mo`}
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Pricing Details
+            </p>
+            <p className="mt-1 text-sm text-slate-700">{tool.pricingNote}</p>
+          </div>
+        </div>
+
+        {/* Description */}
+        <div className="mt-8">
+          <h2 className="text-lg font-bold text-slate-900">Why Creators Use {tool.name}</h2>
+          <p className="mt-2 leading-relaxed text-slate-600">{tool.description}</p>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {tool.bestFor.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-lg bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700"
+              >
+                Best for: {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Pros & Cons */}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-800">
+              Pros
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {tool.pros.map((pro) => (
+                <li key={pro} className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{pro}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Trade-offs
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {tool.cons.map((con) => (
+                <li key={con} className="flex items-start gap-2 text-sm text-slate-600">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                  <span>{con}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Alternatives Tags */}
+        {tool.alternativesTo.length > 0 && (
+          <div className="mt-8 border-t border-slate-100 pt-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Commonly Replaces
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {tool.alternativesTo.map((alt) => {
+                const altSlug = alt
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/(^-|-$)/g, "");
+                return (
+                  <Link
+                    key={alt}
+                    href={`/alternatives/${altSlug}`}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-600"
+                  >
+                    {alt} Alternative
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Related Tools */}
+      {relatedTools.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-slate-900">
+            More in {tool.category}
+          </h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedTools.map((rel) => (
+              <ToolCard key={rel.slug} tool={rel} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

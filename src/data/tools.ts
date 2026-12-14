@@ -1,0 +1,502 @@
+export type PricingTier = "Free Tier" | "Freemium" | "Paid";
+
+export interface CategoryInfo {
+  slug: string;
+  name: string;
+  description: string;
+}
+
+export interface SaasTool {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: string;
+  categorySlug: string;
+  pricingTier: PricingTier;
+  startingPriceMonthly: number;
+  typicalPaidMonthly: number;
+  pricingNote: string;
+  websiteUrl: string;
+  featured: boolean;
+  bestFor: string[];
+  pros: string[];
+  cons: string[];
+  alternativesTo: string[];
+}
+
+export const CATEGORIES: CategoryInfo[] = [
+  {
+    slug: "email-newsletters",
+    name: "Email & Newsletters",
+    description:
+      "Grow an audience, send automated sequences, and monetize newsletters without tech headaches.",
+  },
+  {
+    slug: "websites-landing-pages",
+    name: "Websites & Landing Pages",
+    description:
+      "Launch high-converting creator sites, portfolios, and sales pages in hours instead of weeks.",
+  },
+  {
+    slug: "payments-digital-products",
+    name: "Payments & Digital Products",
+    description:
+      "Accept global USD payments, handle international sales tax as Merchant of Record, and sell digital goods.",
+  },
+  {
+    slug: "courses-communities",
+    name: "Courses & Communities",
+    description:
+      "Host paid courses, memberships, and private creator communities with recurring billing.",
+  },
+  {
+    slug: "automation-workflows",
+    name: "Automation & Workflows",
+    description:
+      "Connect your SaaS stack together and eliminate repetitive manual work.",
+  },
+  {
+    slug: "analytics-seo",
+    name: "Analytics & SEO",
+    description:
+      "Lightweight, privacy-friendly web analytics to track traffic and conversions.",
+  },
+];
+
+export const TOOLS: SaasTool[] = [
+  {
+    slug: "systeme-io",
+    name: "Systeme.io",
+    tagline: "All-in-one funnel, email, and course platform for lean solopreneurs.",
+    description:
+      "Systeme.io replaces 4–5 separate subscriptions by combining sales funnels, email marketing, online courses, and affiliate management into one affordable dashboard.",
+    category: "Email & Newsletters",
+    categorySlug: "email-newsletters",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 27,
+    pricingNote: "Free up to 2,000 contacts; Startup plan at $27/mo",
+    websiteUrl: "https://systeme.io",
+    featured: true,
+    bestFor: ["Bootstrapped Solopreneurs", "Course Creators", "Digital Product Sellers"],
+    pros: [
+      "Generous free plan with up to 2,000 email subscribers",
+      "Built-in funnels, email automation, and course hosting",
+      "Zero transaction fees on paid plans",
+    ],
+    cons: [
+      "Page builder design feels more functional than modern",
+      "Fewer third-party integrations than dedicated tools",
+    ],
+    alternativesTo: ["ClickFunnels", "Kajabi", "Mailchimp"],
+  },
+  {
+    slug: "kit",
+    name: "Kit (ConvertKit)",
+    tagline: "Email-first operating system built specifically for professional creators.",
+    description:
+      "Kit is the go-to email marketing platform for writers, newsletter operators, and digital creators who want visual automations, creator network growth, and built-in paid newsletters.",
+    category: "Email & Newsletters",
+    categorySlug: "email-newsletters",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 29,
+    pricingNote: "Free up to 10,000 subscribers (basic); Creator plan from $29/mo",
+    websiteUrl: "https://kit.com",
+    featured: true,
+    bestFor: ["Newsletter Writers", "Bloggers", "Digital Creators"],
+    pros: [
+      "Free newsletter plan up to 10,000 subscribers",
+      "Clean visual automation builder and tagging system",
+      "Creator Network helps cross-promote and grow faster",
+    ],
+    cons: [
+      "Visual automations require a paid plan",
+      "Limited landing page customization compared to Webflow",
+    ],
+    alternativesTo: ["Mailchimp", "Substack", "ActiveCampaign"],
+  },
+  {
+    slug: "beehiiv",
+    name: "beehiiv",
+    tagline: "Modern newsletter platform with built-in ad network and referral engine.",
+    description:
+      "Built by early Morning Brew team members, beehiiv gives solo publishers SEO-friendly web archives, referral programs, and an ad network to monetize early.",
+    category: "Email & Newsletters",
+    categorySlug: "email-newsletters",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 49,
+    pricingNote: "Free up to 2,500 subscribers; Scale plan starts around $49/mo",
+    websiteUrl: "https://www.beehiiv.com",
+    featured: false,
+    bestFor: ["Media Startups", "B2B Newsletters", "Curators"],
+    pros: [
+      "Built-in Ad Network and Boosts monetization",
+      "Fast, clean SEO-indexed newsletter web archives",
+      "Native referral program on paid tiers",
+    ],
+    cons: [
+      "Less suited for complex e-commerce email flows",
+      "Key monetization tools are gated behind paid tiers",
+    ],
+    alternativesTo: ["Substack", "Mailchimp", "Ghost"],
+  },
+  {
+    slug: "activecampaign",
+    name: "ActiveCampaign",
+    tagline: "Deep email automation and lightweight CRM for scaling solo businesses.",
+    description:
+      "ActiveCampaign excels when your solo business relies on behavioral triggers, lead scoring, and multi-step B2B sales pipelines.",
+    category: "Email & Newsletters",
+    categorySlug: "email-newsletters",
+    pricingTier: "Paid",
+    startingPriceMonthly: 15,
+    typicalPaidMonthly: 49,
+    pricingNote: "Starts at $15/mo for 1,000 contacts; Plus plan ~$49/mo",
+    websiteUrl: "https://www.activecampaign.com",
+    featured: false,
+    bestFor: ["B2B Consultants", "Agencies", "High-Ticket Coaches"],
+    pros: [
+      "Industry-leading conditional automation workflows",
+      "Strong email deliverability track record",
+      "Integrated CRM deals pipeline",
+    ],
+    cons: [
+      "No permanent free tier",
+      "Steeper learning curve for beginners",
+    ],
+    alternativesTo: ["HubSpot", "Mailchimp"],
+  },
+  {
+    slug: "webflow",
+    name: "Webflow",
+    tagline: "Visual web development platform with CMS and production-grade SEO.",
+    description:
+      "Webflow lets solopreneurs and designers build custom, fast-loading marketing websites and programmatic CMS directories without managing servers.",
+    category: "Websites & Landing Pages",
+    categorySlug: "websites-landing-pages",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 23,
+    pricingNote: "Free staging; CMS site plan at $23/mo billed annually",
+    websiteUrl: "https://webflow.com",
+    featured: false,
+    bestFor: ["Designers", "Content-Heavy Sites", "SaaS Landing Pages"],
+    pros: [
+      "Pixel-level design control with clean semantic HTML",
+      "Powerful CMS collections for SEO landing pages",
+      "Fast global CDN hosting included",
+    ],
+    cons: [
+      "Learning curve if you are unfamiliar with CSS box model",
+      "CMS and localization add-ons can get pricey",
+    ],
+    alternativesTo: ["WordPress", "Wix", "Squarespace"],
+  },
+  {
+    slug: "framer",
+    name: "Framer",
+    tagline: "Design and publish interactive startup websites at Figma-like speed.",
+    description:
+      "Framer is ideal for indie founders who want smooth animations, modern typography, and rapid landing page iteration.",
+    category: "Websites & Landing Pages",
+    categorySlug: "websites-landing-pages",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 15,
+    pricingNote: "Free subdomain; Mini/Basic site plans from $5–$15/mo",
+    websiteUrl: "https://www.framer.com",
+    featured: false,
+    bestFor: ["Indie Hackers", "Micro-SaaS Founders", "Product Designers"],
+    pros: [
+      "Familiar canvas workflow for Figma users",
+      "Polished templates and fluid motion effects",
+      "Quick one-click publishing",
+    ],
+    cons: [
+      "CMS is simpler than Webflow or WordPress",
+      "Not meant for complex web applications",
+    ],
+    alternativesTo: ["WordPress", "Webflow", "Wix"],
+  },
+  {
+    slug: "carrd",
+    name: "Carrd",
+    tagline: "Ultra-simple, responsive one-page sites starting at just $19 per year.",
+    description:
+      "Carrd is the fastest way to validate a side project, build a link-in-bio hub, or launch a clean waitlist page without monthly SaaS bloat.",
+    category: "Websites & Landing Pages",
+    categorySlug: "websites-landing-pages",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 2,
+    pricingNote: "Free for 3 sites; Pro Standard is $19/year (~$1.60/mo)",
+    websiteUrl: "https://carrd.co",
+    featured: false,
+    bestFor: ["MVP Validation", "Waitlists", "Freelancer Portfolios"],
+    pros: [
+      "Unbeatable annual pricing ($19/year)",
+      "Launch a custom domain page in under 20 minutes",
+      "Supports Gumroad, Stripe, and email embeds",
+    ],
+    cons: [
+      "Single-page architecture only (no multi-page blog)",
+      "Basic styling options compared to Framer",
+    ],
+    alternativesTo: ["Linktree", "Wix", "Squarespace"],
+  },
+  {
+    slug: "lemon-squeezy",
+    name: "Lemon Squeezy",
+    tagline: "Merchant of Record for selling SaaS subscriptions and digital downloads globally.",
+    description:
+      "Lemon Squeezy acts as your global Merchant of Record, handling VAT/sales tax compliance, fraud, license keys, and payouts to creators worldwide—even where Stripe isn't available.",
+    category: "Payments & Digital Products",
+    categorySlug: "payments-digital-products",
+    pricingTier: "Free Tier",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 0,
+    pricingNote: "No monthly fee; 5% + $0.50 per transaction",
+    websiteUrl: "https://www.lemonsqueezy.com",
+    featured: true,
+    bestFor: ["Global Micro-SaaS", "International Creators", "Software Licenses"],
+    pros: [
+      "Handles global VAT and sales tax automatically (Merchant of Record)",
+      "Built-in affiliate program and software license key generator",
+      "Supports payouts to countries without native Stripe",
+    ],
+    cons: [
+      "Higher per-transaction fee than raw Stripe",
+      "Payout verification can take a few days on first review",
+    ],
+    alternativesTo: ["Stripe", "Gumroad"],
+  },
+  {
+    slug: "gumroad",
+    name: "Gumroad",
+    tagline: "Zero-friction storefront for ebooks, Notion templates, and digital downloads.",
+    description:
+      "Gumroad lets creators upload a digital file or membership and start accepting USD payments in minutes with built-in tax handling and marketplace discovery.",
+    category: "Payments & Digital Products",
+    categorySlug: "payments-digital-products",
+    pricingTier: "Free Tier",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 0,
+    pricingNote: "No monthly fee; 10% flat fee on direct sales",
+    websiteUrl: "https://gumroad.com",
+    featured: false,
+    bestFor: ["Template Makers", "Ebook Authors", "First-Time Creators"],
+    pros: [
+      "Fastest setup from zero to first USD sale",
+      "Acts as Merchant of Record for global taxes",
+      "Built-in affiliate links for your own products",
+    ],
+    cons: [
+      "10% fee is steep once you scale past $1,000/mo",
+      "Basic storefront customization",
+    ],
+    alternativesTo: ["Stripe", "Shopify", "Patreon"],
+  },
+  {
+    slug: "paddle",
+    name: "Paddle",
+    tagline: "Complete billing infrastructure and Merchant of Record for B2B SaaS.",
+    description:
+      "Paddle powers checkout, invoicing, subscription upgrades, and global tax compliance for growing SaaS companies and developer tools.",
+    category: "Payments & Digital Products",
+    categorySlug: "payments-digital-products",
+    pricingTier: "Free Tier",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 0,
+    pricingNote: "No monthly fee; 5% + $0.50 per transaction",
+    websiteUrl: "https://www.paddle.com",
+    featured: false,
+    bestFor: ["B2B SaaS", "Developer Tools", "Desktop Apps"],
+    pros: [
+      "Handles B2B VAT invoices and wire transfers",
+      "Strong chargeback and fraud protection",
+      "No monthly fixed cost",
+    ],
+    cons: [
+      "Strict onboarding approval for new SaaS businesses",
+      "Not designed for simple PDF/template downloads",
+    ],
+    alternativesTo: ["Stripe", "Lemon Squeezy"],
+  },
+  {
+    slug: "teachable",
+    name: "Teachable",
+    tagline: "Structured online course and coaching platform with built-in tax handling.",
+    description:
+      "Teachable helps educators package video courses, quizzes, and coaching cohorts with flexible pricing plans and global tax compliance.",
+    category: "Courses & Communities",
+    categorySlug: "courses-communities",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 59,
+    pricingNote: "Free plan available; Basic/Pro plans from $59/mo",
+    websiteUrl: "https://teachable.com",
+    featured: false,
+    bestFor: ["Online Educators", "Technical Instructors", "Coaches"],
+    pros: [
+      "Clean student learning experience and progress tracking",
+      "Handles EU/global VAT on course sales",
+      "Supports upsells, bundles, and payment plans",
+    ],
+    cons: [
+      "Transaction fees apply on lower-tier plans",
+      "Community features are basic compared to Circle",
+    ],
+    alternativesTo: ["Kajabi", "Udemy", "Podia"],
+  },
+  {
+    slug: "circle",
+    name: "Circle",
+    tagline: "All-in-one community platform for paid memberships, events, and courses.",
+    description:
+      "Circle brings discussions, live streams, member directories, and gated courses into one branded space that boosts retention.",
+    category: "Courses & Communities",
+    categorySlug: "courses-communities",
+    pricingTier: "Paid",
+    startingPriceMonthly: 89,
+    typicalPaidMonthly: 89,
+    pricingNote: "Professional plan starts at $89/mo",
+    websiteUrl: "https://circle.so",
+    featured: false,
+    bestFor: ["Paid Communities", "Cohort Courses", "Masterminds"],
+    pros: [
+      "Modern, distraction-free UX compared to Facebook Groups",
+      "Native iOS/Android mobile apps",
+      "Rich workflows and member paywalls",
+    ],
+    cons: [
+      "Higher starting price for early-stage creators",
+      "No permanent free tier",
+    ],
+    alternativesTo: ["Discord", "Patreon", "Kajabi"],
+  },
+  {
+    slug: "podia",
+    name: "Podia",
+    tagline: "Friendly storefront for courses, downloads, webinars, and email.",
+    description:
+      "Podia offers an approachable dashboard to sell digital downloads, courses, and simple memberships alongside built-in email marketing.",
+    category: "Courses & Communities",
+    categorySlug: "courses-communities",
+    pricingTier: "Paid",
+    startingPriceMonthly: 39,
+    typicalPaidMonthly: 39,
+    pricingNote: "Mover plan starts at $39/mo (5% fee) or Shaker at $89/mo (0% fee)",
+    websiteUrl: "https://www.podia.com",
+    featured: false,
+    bestFor: ["Solo Creators", "Digital Educators", "Minimalists"],
+    pros: [
+      "Very easy to set up without technical skills",
+      "Combines website, courses, downloads, and email",
+      "Clean checkout flow",
+    ],
+    cons: [
+      "5% transaction fee on the Mover tier",
+      "Less flexible design than Webflow",
+    ],
+    alternativesTo: ["Kajabi", "Gumroad", "Teachable"],
+  },
+  {
+    slug: "make",
+    name: "Make",
+    tagline: "Visual workflow automation that costs a fraction of Zapier.",
+    description:
+      "Make lets solopreneurs connect webhooks, Notion, Airtable, Stripe, and AI APIs using a visual drag-and-drop scenario builder.",
+    category: "Automation & Workflows",
+    categorySlug: "automation-workflows",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 9,
+    pricingNote: "Free 1,000 ops/mo; Core plan starts at $9/mo for 10,000 ops",
+    websiteUrl: "https://www.make.com",
+    featured: false,
+    bestFor: ["No-Code Builders", "AI Workflows", "Cost-Conscious Founders"],
+    pros: [
+      "Significantly cheaper per operation than Zapier",
+      "Powerful branching, iterators, and JSON/API handling",
+      "Visual scenario debugging",
+    ],
+    cons: [
+      "Slightly steeper initial learning curve than Zapier",
+      "Fewer niche SaaS connectors than Zapier",
+    ],
+    alternativesTo: ["Zapier"],
+  },
+  {
+    slug: "zapier",
+    name: "Zapier",
+    tagline: "The largest no-code automation connector with 7,000+ SaaS integrations.",
+    description:
+      "Zapier connects virtually every business app on the market with simple trigger-action rules that anyone can set up in minutes.",
+    category: "Automation & Workflows",
+    categorySlug: "automation-workflows",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 20,
+    pricingNote: "Free for 100 tasks/mo; Professional starts around $19.99/mo",
+    websiteUrl: "https://zapier.com",
+    featured: false,
+    bestFor: ["Non-Technical Founders", "Operations", "Quick Integrations"],
+    pros: [
+      "Unmatched library of 7,000+ app integrations",
+      "Very easy two-step setup",
+      "Reliable enterprise-grade uptime",
+    ],
+    cons: [
+      "Gets expensive quickly at high task volumes",
+      "Multi-step Zaps require paid plans",
+    ],
+    alternativesTo: ["Make"],
+  },
+  {
+    slug: "plausible",
+    name: "Plausible Analytics",
+    tagline: "Lightweight, cookie-free web analytics under 1KB—no GDPR banner needed.",
+    description:
+      "Plausible gives solo founders clear traffic, referral, and goal conversion metrics in a single-page dashboard without slowing down SEO.",
+    category: "Analytics & SEO",
+    categorySlug: "analytics-seo",
+    pricingTier: "Paid",
+    startingPriceMonthly: 9,
+    typicalPaidMonthly: 9,
+    pricingNote: "Starts at $9/mo for up to 10k monthly pageviews",
+    websiteUrl: "https://plausible.io",
+    featured: false,
+    bestFor: ["SEO Sites", "Micro-SaaS", "Privacy-Focused Creators"],
+    pros: [
+      "Tiny script (<1KB) keeps Core Web Vitals fast",
+      "No cookie consent banners required",
+      "Simple, actionable dashboard",
+    ],
+    cons: [
+      "No free cloud tier (30-day trial only)",
+      "Less granular funnel reporting than GA4",
+    ],
+    alternativesTo: ["Google Analytics"],
+  },
+];
+
+export function getAllAlternativeTargets(): { slug: string; name: string; count: number }[] {
+  const counts = new Map<string, { name: string; count: number }>();
+  for (const tool of TOOLS) {
+    for (const target of tool.alternativesTo) {
+      const slug = target.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const existing = counts.get(slug);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        counts.set(slug, { name: target, count: 1 });
+      }
+    }
+  }
+  return Array.from(counts.entries())
+    .map(([slug, data]) => ({ slug, ...data }))
+    .sort((a, b) => b.count - a.count);
+}
