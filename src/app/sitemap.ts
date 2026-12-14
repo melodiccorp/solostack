@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/config/affiliates";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
 
-  const lastModified = "2026-12-13";
+  const lastModified = "2026-12-14";
 
   const staticRoutes = ["", "/calculator", "/alternatives", "/submit", "/disclosure"].map(
     (route) => ({

@@ -19,9 +19,25 @@ export async function generateMetadata({
   const tool = TOOLS.find((t) => t.slug === slug);
   if (!tool) return {};
 
+  const title = `${tool.name} Review & Pricing for Solopreneurs`;
+  const description = `${tool.tagline} ${tool.pricingNote}. Compare pros, cons, and alternatives on SoloStack.`;
+
   return {
-    title: `${tool.name} Review & Pricing for Solopreneurs`,
-    description: `${tool.tagline} ${tool.pricingNote}. Compare pros, cons, and alternatives on SoloStack.`,
+    title,
+    description,
+    alternates: {
+      canonical: `/tools/${tool.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 
@@ -42,7 +58,27 @@ export default async function ToolDetailPage({
     (t) => t.categorySlug === tool.categorySlug && t.slug !== tool.slug
   ).slice(0, 3);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    applicationCategory: tool.category,
+    operatingSystem: "Web",
+    description: tool.description,
+    url: tool.websiteUrl,
+    offers: {
+      "@type": "Offer",
+      price: tool.startingPriceMonthly,
+      priceCurrency: "USD",
+    },
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500">
@@ -204,5 +240,6 @@ export default async function ToolDetailPage({
         </section>
       )}
     </div>
+    </>
   );
 }

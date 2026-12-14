@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   title: "SoloStack — Curated SaaS Stack Directory for Creators & Solopreneurs",
   description:
     "Discover, compare, and calculate the cost of the best SaaS tools for solopreneurs, newsletter creators, and indie founders.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://solostack.io",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://solostack-six.vercel.app",
   contactEmail: "hello@solostack.io",
 };
 
