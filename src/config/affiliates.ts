@@ -20,7 +20,7 @@ export const CHECKOUT_LINKS = {
 
 export const AFFILIATE_LINKS: Record<string, string> = {
   // Replace the URLs below with your actual affiliate tracking links once approved:
-  "systeme-io": "https://systeme.io/?utm_source=solostack",
+  "systeme-io": "https://systeme.io/?sa=sa02888292410e869c122605f01987b05fea3184b7",
   kit: "https://kit.com/?utm_source=solostack",
   beehiiv: "https://www.beehiiv.com/?utm_source=solostack",
   activecampaign: "https://www.activecampaign.com/?utm_source=solostack",
