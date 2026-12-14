@@ -14,8 +14,8 @@ export const SITE_CONFIG = {
  * 2. Replace AFFILIATE_LINKS with your personal ?ref= / PartnerStack / Impact URLs.
  */
 export const CHECKOUT_LINKS = {
-  featuredListing: "https://lemonsqueezy.com", // Replace with your $49 Featured Listing checkout URL
-  categorySponsor: "https://lemonsqueezy.com", // Replace with your $99 Category Sponsor checkout URL
+  featuredListing: "https://lemonsqueezy.com", // Replace with your $29 Featured Listing checkout URL
+  categorySponsor: "https://lemonsqueezy.com", // Replace with your $59 Category Sponsor checkout URL
 };
 
 export const AFFILIATE_LINKS: Record<string, string> = {
@@ -24,17 +24,22 @@ export const AFFILIATE_LINKS: Record<string, string> = {
   kit: "https://kit.com/?utm_source=solostack",
   beehiiv: "https://www.beehiiv.com/?utm_source=solostack",
   activecampaign: "https://www.activecampaign.com/?utm_source=solostack",
+  ghost: "https://ghost.org/?utm_source=solostack",
   webflow: "https://webflow.com/?utm_source=solostack",
   framer: "https://www.framer.com/?utm_source=solostack",
   carrd: "https://carrd.co/?utm_source=solostack",
   "lemon-squeezy": "https://www.lemonsqueezy.com/?utm_source=solostack",
   gumroad: "https://gumroad.com/?utm_source=solostack",
   paddle: "https://www.paddle.com/?utm_source=solostack",
+  shopify: "https://www.shopify.com/?utm_source=solostack",
   teachable: "https://teachable.com/?utm_source=solostack",
   circle: "https://circle.so/?utm_source=solostack",
   podia: "https://www.podia.com/?utm_source=solostack",
+  skool: "https://www.skool.com/?utm_source=solostack",
+  kajabi: "https://kajabi.com/?utm_source=solostack",
   make: "https://www.make.com/?utm_source=solostack",
   zapier: "https://zapier.com/?utm_source=solostack",
+  n8n: "https://n8n.io/?utm_source=solostack",
   plausible: "https://plausible.io/?utm_source=solostack",
 };
 

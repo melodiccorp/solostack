@@ -54,7 +54,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/submit" className="text-sm text-slate-600 hover:text-slate-900">
-                  Get Featured ($49)
+                  Get Featured ($29)
                 </Link>
               </li>
               <li>

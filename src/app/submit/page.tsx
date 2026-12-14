@@ -34,7 +34,7 @@ export default function SubmitPage() {
               One-time fee. Permanent directory listing + priority placement.
             </p>
             <div className="mt-5 flex items-baseline gap-1">
-              <span className="text-4xl font-extrabold text-slate-900">$49</span>
+              <span className="text-4xl font-extrabold text-slate-900">$29</span>
               <span className="text-sm text-slate-500">one-time</span>
             </div>
 
@@ -64,7 +64,7 @@ export default function SubmitPage() {
             rel="noopener noreferrer"
             className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
-            <span>Get Featured — $49</span>
+            <span>Get Featured — $29</span>
             <ExternalLinkIcon className="h-4 w-4" />
           </a>
         </div>
@@ -81,8 +81,9 @@ export default function SubmitPage() {
             <p className="mt-1 text-sm text-slate-500">
               Maximum visibility across directory, category, and calculator.
             </p>
-            <div className="mt-5 flex items-baseline gap-1">
-              <span className="text-4xl font-extrabold text-slate-900">$99</span>
+            <div className="mt-5 flex items-baseline gap-2">
+              <span className="text-4xl font-extrabold text-slate-900">$59</span>
+              <span className="text-sm font-medium text-slate-400 line-through">$99</span>
               <span className="text-sm text-slate-500">/ 30 days</span>
             </div>
 
@@ -112,7 +113,7 @@ export default function SubmitPage() {
             rel="noopener noreferrer"
             className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
-            <span>Sponsor a Category — $99</span>
+            <span>Sponsor a Category — $59</span>
             <ExternalLinkIcon className="h-4 w-4" />
           </a>
         </div>
