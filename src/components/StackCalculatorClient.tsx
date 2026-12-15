@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CATEGORIES, SaasTool } from "@/data/tools";
-import { getToolOutboundUrl } from "@/config/affiliates";
+import { CHECKOUT_LINKS, getToolOutboundUrl } from "@/config/affiliates";
 import { CheckIcon, ExternalLinkIcon } from "./Icons";
 
 const PRESETS: { id: string; label: string; slugs: string[] }[] = [
@@ -246,6 +246,28 @@ export function StackCalculatorClient({ tools }: { tools: SaasTool[] }) {
                 })}
               </ul>
             )}
+          </div>
+
+          <div className="mt-6 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-700">
+              Skip the Setup Headaches
+            </p>
+            <h4 className="mt-1 text-sm font-bold text-slate-900">
+              The Lean Solopreneur Stack OS ($15)
+            </h4>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Get our Notion launch tracker, SaaS SOP checklists, and automation prompts to launch
+              in a weekend.
+            </p>
+            <a
+              href={CHECKOUT_LINKS.digitalProduct}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+            >
+              <span>Get the Stack OS — $15</span>
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>

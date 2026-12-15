@@ -14,8 +14,9 @@ export const SITE_CONFIG = {
  * 2. Replace AFFILIATE_LINKS with your personal ?ref= / PartnerStack / Impact URLs.
  */
 export const CHECKOUT_LINKS = {
-  featuredListing: "https://lemonsqueezy.com", // Replace with your $29 Featured Listing checkout URL
-  categorySponsor: "https://lemonsqueezy.com", // Replace with your $59 Category Sponsor checkout URL
+  featuredListing: "https://gumroad.com", // Replace with your $29 Featured Listing Gumroad URL
+  categorySponsor: "https://gumroad.com", // Replace with your $59 Category Sponsor Gumroad URL
+  digitalProduct: "https://gumroad.com", // Replace with your $15 Lean Solopreneur Stack OS Gumroad URL
 };
 
 export const AFFILIATE_LINKS: Record<string, string> = {
