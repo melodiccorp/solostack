@@ -35,6 +35,9 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
   },
+  verification: {
+    google: "v5LIwS2tMsqz1Re1Ke0t81gpe5ZVymr27dyfhufaibE",
+  },
 };
 
 export default function RootLayout({
