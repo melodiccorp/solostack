@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Directory • Stack Cost Calculator • Alternatives</span>
-          <span style={{ color: "#a5b4fc", fontWeight: 600 }}>solostack-six.vercel.app</span>
+          <span style={{ color: "#a5b4fc", fontWeight: 600 }}>solostackhub.xyz</span>
         </div>
       </div>
     ),
