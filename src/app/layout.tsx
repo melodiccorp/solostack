@@ -36,7 +36,10 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
   },
   verification: {
-    google: "v5LIwS2tMsqz1Re1Ke0t81gpe5ZVymr27dyfhufaibE",
+    google: [
+      "v5LIwS2tMsqz1Re1Ke0t81gpe5ZVymr27dyfhufaibE",
+      "Hj21eeeCtEOH8rw4sXp7-c5bkD0nFn6NiS6PhCcVYRw",
+    ],
   },
 };
 
