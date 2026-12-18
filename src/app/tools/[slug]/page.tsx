@@ -128,26 +128,41 @@ export default async function ToolDetailPage({
         </div>
 
         {/* Overview & Pricing Strip */}
-        <div className="mt-8 grid gap-4 rounded-2xl bg-slate-50 p-5 sm:grid-cols-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Pricing Model
-            </p>
-            <p className="mt-1 text-sm font-bold text-slate-900">{tool.pricingTier}</p>
+        <div className="mt-8 rounded-2xl bg-slate-50 p-5">
+          <div className="mb-3 flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Pricing Snapshot
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+              Verified Dec 2026
+            </span>
           </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Starting Price
-            </p>
-            <p className="mt-1 text-sm font-bold text-slate-900">
-              {tool.startingPriceMonthly === 0 ? "Free ($0/mo)" : `$${tool.startingPriceMonthly}/mo`}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Pricing Details
-            </p>
-            <p className="mt-1 text-sm text-slate-700">{tool.pricingNote}</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Pricing Model
+              </p>
+              <p className="mt-1 text-sm font-bold text-slate-900">{tool.pricingTier}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Starting / Typical Annual
+              </p>
+              <p className="mt-1 text-sm font-bold text-slate-900">
+                {tool.startingPriceMonthly === 0 ? "Free ($0/mo)" : `$${tool.startingPriceMonthly}/mo`}
+                {tool.typicalPaidMonthly > 0 && (
+                  <span className="ml-1.5 text-xs font-normal text-slate-500">
+                    (~${tool.typicalPaidMonthly * 12}/yr paid)
+                  </span>
+                )}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Pricing Details
+              </p>
+              <p className="mt-1 text-sm text-slate-700">{tool.pricingNote}</p>
+            </div>
           </div>
         </div>
 

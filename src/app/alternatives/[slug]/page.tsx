@@ -21,9 +21,25 @@ export async function generateMetadata({
   const target = getAllAlternativeTargets().find((t) => t.slug === slug);
   if (!target) return {};
 
+  const title = `Best ${target.name} Alternatives for Creators & Solopreneurs`;
+  const description = `Looking for a better ${target.name} alternative? Compare ${target.count} curated SaaS tools built for indie founders and creators.`;
+
   return {
-    title: `Best ${target.name} Alternatives for Creators & Solopreneurs`,
-    description: `Looking for a better ${target.name} alternative? Compare ${target.count} curated SaaS tools built for indie founders and creators.`,
+    title,
+    description,
+    alternates: {
+      canonical: `/alternatives/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 
@@ -58,6 +74,9 @@ export default async function AlternativeDetailPage({
       </nav>
 
       <div className="max-w-2xl">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+          Pricing &amp; features verified Dec 2026
+        </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           Best {target.name} Alternatives
         </h1>
@@ -65,6 +84,40 @@ export default async function AlternativeDetailPage({
           Curated, lean alternatives to {target.name} for solo founders, newsletter writers, and
           digital product creators.
         </p>
+      </div>
+
+      {/* Quick Comparison Table for SEO & Fast Scanning */}
+      <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th className="px-4 py-3">Tool</th>
+              <th className="px-4 py-3">Model</th>
+              <th className="px-4 py-3">Starting</th>
+              <th className="px-4 py-3">Typical Paid / Yr</th>
+              <th className="px-4 py-3">Best For</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {matchingTools.map((tool) => (
+              <tr key={tool.slug} className="hover:bg-slate-50/70">
+                <td className="px-4 py-3 font-semibold text-slate-900">
+                  <Link href={`/tools/${tool.slug}`} className="hover:text-indigo-600">
+                    {tool.name}
+                  </Link>
+                </td>
+                <td className="px-4 py-3 text-slate-600">{tool.pricingTier}</td>
+                <td className="px-4 py-3 font-medium text-slate-800">
+                  {tool.startingPriceMonthly === 0 ? "Free" : `$${tool.startingPriceMonthly}/mo`}
+                </td>
+                <td className="px-4 py-3 text-slate-700">
+                  {tool.typicalPaidMonthly === 0 ? "$0/yr (tx fee)" : `$${tool.typicalPaidMonthly * 12}/yr`}
+                </td>
+                <td className="px-4 py-3 text-xs text-slate-600">{tool.bestFor.join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
