@@ -59,7 +59,49 @@ export default async function AlternativeDetailPage({
     tool.alternativesTo.some((alt) => toSlug(alt) === slug)
   );
 
+  const freeAlternatives = matchingTools.filter((t) => t.startingPriceMonthly === 0);
+  const lowestPaid = [...matchingTools].sort(
+    (a, b) => a.typicalPaidMonthly - b.typicalPaidMonthly
+  )[0];
+
+  const faqs = [
+    {
+      question: `What is the best free alternative to ${target.name}?`,
+      answer:
+        freeAlternatives.length > 0
+          ? `${freeAlternatives.map((t) => t.name).join(", ")} offer free plans or free tiers so you can launch without upfront monthly fees.`
+          : `While these alternatives focus on paid plans, ${lowestPaid?.name ?? "options listed here"} offers a lower starting tier at $${lowestPaid?.startingPriceMonthly ?? 0}/mo.`,
+    },
+    {
+      question: `Which ${target.name} alternative is best for solo founders?`,
+      answer: `${matchingTools[0]?.name ?? "The top tool listed"} is a strong fit for solopreneurs (${matchingTools[0]?.pricingNote ?? "flexible pricing"}). Compare all ${matchingTools.length} options above based on your monthly budget.`,
+    },
+    {
+      question: `How can I calculate my total SaaS cost after switching from ${target.name}?`,
+      answer:
+        "Use the free SoloStack Cost Calculator to compare your current subscriptions against leaner alternatives and see your exact monthly and yearly savings.",
+    },
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500">
         <Link href="/" className="hover:text-slate-900">
@@ -125,6 +167,33 @@ export default async function AlternativeDetailPage({
           <ToolCard key={tool.slug} tool={tool} />
         ))}
       </div>
+
+      {/* SEO FAQ Section */}
+      <section className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-slate-900">
+          Frequently Asked Questions About {target.name} Alternatives
+        </h2>
+        <div className="mt-5 divide-y divide-slate-100">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
+          <p className="text-xs text-slate-600">
+            Want to see how much switching saves you every year?
+          </p>
+          <Link
+            href="/calculator"
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+          >
+            Open Stack Cost Calculator →
+          </Link>
+        </div>
+      </section>
     </div>
+    </>
   );
 }

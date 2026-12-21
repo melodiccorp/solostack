@@ -42,6 +42,10 @@ export const AFFILIATE_LINKS: Record<string, string> = {
   zapier: "https://zapier.com/?utm_source=solostack",
   n8n: "https://n8n.io/?utm_source=solostack",
   plausible: "https://plausible.io/?utm_source=solostack",
+  notion: "https://www.notion.so/?utm_source=solostack",
+  tally: "https://tally.so/?utm_source=solostack",
+  "cal-com": "https://cal.com/?utm_source=solostack",
+  elevenlabs: "https://elevenlabs.io/?utm_source=solostack",
 };
 
 export function getToolOutboundUrl(slug: string, fallbackUrl: string): string {

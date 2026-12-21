@@ -62,6 +62,12 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Lightweight, privacy-friendly web analytics to track traffic and conversions.",
   },
+  {
+    slug: "productivity-ops",
+    name: "Productivity & Ops",
+    description:
+      "Docs, forms, scheduling, and AI voice tools to run a lean one-person business.",
+  },
 ];
 
 export const TOOLS: SaasTool[] = [
@@ -610,6 +616,110 @@ export const TOOLS: SaasTool[] = [
       "Less granular funnel reporting than GA4",
     ],
     alternativesTo: ["Google Analytics"],
+  },
+  {
+    slug: "notion",
+    name: "Notion",
+    tagline: "All-in-one workspace for docs, SOPs, CRMs, and digital product templates.",
+    description:
+      "Notion lets solopreneurs manage projects, publish public help docs, and build sellable Notion templates without juggling five separate productivity apps.",
+    category: "Productivity & Ops",
+    categorySlug: "productivity-ops",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 10,
+    pricingNote: "Free for individuals; Plus plan at $10/mo per seat",
+    websiteUrl: "https://www.notion.so",
+    featured: false,
+    bestFor: ["Solo Operators", "Template Creators", "Remote Teams"],
+    pros: [
+      "Generous free tier for solo founders",
+      "Flexible databases for lightweight CRM and content calendars",
+      "Easy to package and sell Notion templates on Gumroad",
+    ],
+    cons: [
+      "Can feel slow on very large databases",
+      "Requires initial setup time to avoid clutter",
+    ],
+    alternativesTo: ["Trello", "Asana", "Confluence"],
+  },
+  {
+    slug: "tally",
+    name: "Tally",
+    tagline: "Simple, Notion-like form builder with 99% of features free.",
+    description:
+      "Tally lets creators build waitlists, lead-capture forms, and client intake flows with unlimited forms and submissions on the free plan.",
+    category: "Productivity & Ops",
+    categorySlug: "productivity-ops",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 29,
+    pricingNote: "Unlimited free forms & submissions; Pro plan at $29/mo",
+    websiteUrl: "https://tally.so",
+    featured: false,
+    bestFor: ["Waitlists", "Client Onboarding", "Feedback Forms"],
+    pros: [
+      "Unlimited forms and responses on the free plan",
+      "Clean, fast Notion-style block editor",
+      "Built-in Stripe payments and conditional logic for free",
+    ],
+    cons: [
+      "Custom domains and removing Tally branding require Pro",
+      "Fewer native enterprise integrations than Typeform",
+    ],
+    alternativesTo: ["Typeform", "Google Forms"],
+  },
+  {
+    slug: "cal-com",
+    name: "Cal.com",
+    tagline: "Open-source scheduling infrastructure for consultants and solo founders.",
+    description:
+      "Cal.com handles discovery calls, paid consultations, and calendar routing with a generous free tier for individuals.",
+    category: "Productivity & Ops",
+    categorySlug: "productivity-ops",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 15,
+    pricingNote: "Free for individuals; Team plans start at $15/mo",
+    websiteUrl: "https://cal.com",
+    featured: false,
+    bestFor: ["Consultants", "Coaches", "Freelancers"],
+    pros: [
+      "Free individual plan with unlimited event types",
+      "Supports paid bookings via Stripe",
+      "Clean, customizable booking links",
+    ],
+    cons: [
+      "Team routing features require paid tiers",
+      "Initial timezone/availability setup has many options",
+    ],
+    alternativesTo: ["Calendly"],
+  },
+  {
+    slug: "elevenlabs",
+    name: "ElevenLabs",
+    tagline: "Realistic AI voice generation and dubbing for creators and educators.",
+    description:
+      "ElevenLabs enables faceless YouTube creators, course makers, and podcasters to generate studio-grade voiceovers and multilingual dubs in minutes.",
+    category: "Productivity & Ops",
+    categorySlug: "productivity-ops",
+    pricingTier: "Freemium",
+    startingPriceMonthly: 0,
+    typicalPaidMonthly: 22,
+    pricingNote: "Free 10k chars/mo; Creator plan starts at $22/mo",
+    websiteUrl: "https://elevenlabs.io",
+    featured: false,
+    bestFor: ["Faceless Creators", "Course Makers", "Video Editors"],
+    pros: [
+      "Industry-leading natural voice quality",
+      "Supports 29+ languages and voice cloning",
+      "Fast API for automated content workflows",
+    ],
+    cons: [
+      "Character credits burn quickly on long-form scripts",
+      "Commercial rights require a paid plan",
+    ],
+    alternativesTo: ["Murf AI", "Descript"],
   },
 ];
 
