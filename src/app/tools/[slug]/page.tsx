@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS } from "@/data/tools";
-import { getToolOutboundUrl } from "@/config/affiliates";
+import { CHECKOUT_LINKS, getToolOutboundUrl } from "@/config/affiliates";
 import { CheckIcon, ExternalLinkIcon, SparklesIcon } from "@/components/Icons";
 import { ToolCard } from "@/components/ToolCard";
 
@@ -73,11 +73,49 @@ export default async function ToolDetailPage({
     },
   };
 
+  const faqs = [
+    {
+      question: `Is ${tool.name} free for solo founders?`,
+      answer:
+        tool.startingPriceMonthly === 0
+          ? `Yes, ${tool.name} offers a free tier or free plan (${tool.pricingNote}).`
+          : `${tool.name} is a paid tool starting at $${tool.startingPriceMonthly}/mo (${tool.pricingNote}).`,
+    },
+    {
+      question: `Who is ${tool.name} best for?`,
+      answer: `${tool.name} is best suited for ${tool.bestFor.join(", ")}.`,
+    },
+    {
+      question: `What tools does ${tool.name} replace?`,
+      answer:
+        tool.alternativesTo.length > 0
+          ? `Creators commonly use ${tool.name} as a leaner alternative to ${tool.alternativesTo.join(", ")}.`
+          : `${tool.name} serves as a focused ${tool.category.toLowerCase()} solution for lean solo businesses.`,
+    },
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
       {/* Breadcrumb */}
@@ -239,6 +277,48 @@ export default async function ToolDetailPage({
             </div>
           </div>
         )}
+
+        {/* Tool FAQ Section */}
+        <div className="mt-8 border-t border-slate-100 pt-6">
+          <h2 className="text-lg font-bold text-slate-900">{tool.name} Pricing &amp; FAQ</h2>
+          <div className="mt-4 divide-y divide-slate-100">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="py-3.5 first:pt-0 last:pb-0">
+                <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Lean Stack OS Upsell */}
+        <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl bg-slate-900 p-5 text-white sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+              Launch Faster Without SaaS Bloat
+            </p>
+            <p className="mt-1 text-sm font-bold">
+              Get The Lean Solopreneur Stack OS ($15) — Blueprint, Checklists &amp; AI Prompts
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link
+              href="/calculator"
+              className="rounded-xl border border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+            >
+              Calculate Stack
+            </Link>
+            <a
+              href={CHECKOUT_LINKS.digitalProduct}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
+            >
+              <span>Get Stack OS — $15</span>
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Related Tools */}
